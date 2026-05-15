@@ -21,7 +21,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Número de Identificación</label>
-                        <input type="text" name="identificacion" class="form-control" placeholder="Ej: 1042XXXX" required>
+                        <input type="number" name="identificacion" class="form-control" placeholder="Ej: 1042XXXX" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Curso / Programa</label>
