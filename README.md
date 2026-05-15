@@ -1,59 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+CRUD de Estudiantes - Laravel
+Este es un proyecto técnico básico que implementa un CRUD (Crear, Leer, Actualizar, Eliminar) para la gestión de estudiantes utilizando Laravel y MySQL.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Requisitos previos
+Antes de empezar, asegúrate de tener instalado en tu máquina:
 
-## About Laravel
+PHP (versión 8.x recomendada)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Composer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+MySQL / XAMPP
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Pasos para la instalación local
+1. Clonar el repositorio
+Abre tu terminal, muévete a la carpeta donde quieras guardar el proyecto y ejecuta:
 
-## Learning Laravel
+Bash
+git clone https://github.com/MiguelDQZ1150/Crud-PHI.git
+cd Crud-PHI
+2. Configurar la Base de Datos
+Crea una base de datos en tu entorno local llamada test_phi (o el nombre que prefieras).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Luego, ejecuta el siguiente script para estructurar la tabla necesaria:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+SQL
+CREATE TABLE estudiantes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombres_completos VARCHAR(100) NOT NULL,
+    identificacion VARCHAR(20) UNIQUE NOT NULL,
+    curso VARCHAR(50),
+    edad INT,
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL
+);
+Nota: Se incluyen los campos created_at y updated_at requeridos por Eloquent ORM de Laravel para el manejo de registros de tiempo.
 
-## Laravel Sponsors
+3. Instalar dependencias de PHP
+Para descargar e instalar la carpeta vendor con todas las librerías del framework, ejecuta:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Bash
+composer install
+4. Configurar variables de entorno
+Saca una copia del archivo de ejemplo para crear tu archivo .env:
 
-### Premium Partners
+Bash
+cp .env.example .env
+Abre el archivo .env recién creado y ajusta los datos de conexión a tu base de datos:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Fragmento de código
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=test_phi
+   DB_USERNAME=tu_usuario  (usualmente root)
+   DB_PASSWORD=tu_contraseña
+Genera la clave única de la aplicación ejecuntando:
 
-## Contributing
+Bash
+   php artisan key:generate
+5. Levantar el servidor
+Para encender el servidor local de desarrollo, usa el comando:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bash
+php artisan serve
+El proyecto estará disponible en el puerto local asignado, usualmente: [http://127.0.0.1:8000](http://127.0.0.1:8000). Al ingresar, el sistema te redirigirá automáticamente a la vista principal del CRUD en /estudiantes.
